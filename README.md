@@ -302,5 +302,6 @@ outputs, and deploy as in §5.
 - Requirements snapshot: [`docs/requirements/`](docs/requirements/) (upstream revision in
   `docs/requirements/UPSTREAM_REVISION.txt`).
 - Release gate + evidence: [`docs/requirements/requirements/acceptance-checklist.md`](docs/requirements/requirements/acceptance-checklist.md).
+- QA evidence (run results, decoded QR string, selected screenshots): [`docs/qa/README.md`](docs/qa/README.md).
 - Visual brief: [`docs/design-notion.md`](docs/design-notion.md).
 - Work log / deploy status: [`CHECKPOINT.md`](CHECKPOINT.md).
