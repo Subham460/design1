@@ -24,6 +24,14 @@
 <link rel="preload" href="../../assets/fonts/noto-serif-devanagari.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<style>
+@media print {
+  @page order {
+    @top-left { content: "संदर्भ प्रतिलेख · सुविधा प्रति · हस्ताक्षरित मूल प्रति से मिलान करें"; font-family: "NotionInter", "Noto Sans Devanagari", system-ui, sans-serif; font-size: 7.6pt; line-height: 1.35; color: #444; vertical-align: bottom; border-bottom: 0.5pt solid #bbb; padding-bottom: 2mm; }
+    @bottom-left { content: "सुविधा के लिए प्रतिलेख — यह प्रतिकृति नहीं है। हस्ताक्षरित मूल प्रति ही प्रामाणिक है। Awadh Hospital Pharmacy · प्रदर्शन रिकॉर्ड।"; font-family: "NotionInter", "Noto Sans Devanagari", system-ui, sans-serif; font-size: 7.6pt; line-height: 1.35; color: #444; vertical-align: top; border-top: 0.5pt solid #bbb; padding-top: 2mm; }
+  }
+}
+</style>
 </head>
 <body id="top" class="page-order" data-repo="Subham460/design1">
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
@@ -223,7 +231,7 @@
 <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href="../pharmacy/" aria-label="Awadh Hospital Pharmacy — सार्वजनिक रिकॉर्ड का मुखपृष्ठ">
+    <a class="brand" href="../pharmacy/">
       <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
   <rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="1.4"/>
   <path d="M16 9v14M9 16h14" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/>
@@ -244,8 +252,8 @@
     </nav>
     <div class="site-header__actions">
       <div class="lang-switch" role="group" aria-label="भाषा">
-  <a class="lang-switch__link" href="../../order/" hreflang="en-IN" lang="en-IN" data-lang-link data-lang="en" aria-label="इस पृष्ठ को अंग्रेज़ी में पढ़ें">EN</a>
-  <a class="lang-switch__link" href="./" hreflang="hi" lang="hi" data-lang-link data-lang="hi" aria-label="इस पृष्ठ को हिंदी में पढ़ें" aria-current="true">हिं</a>
+  <a class="lang-switch__link" href="../../order/" hreflang="en-IN" lang="en-IN" data-lang-link data-lang="en" aria-label="EN — इस पृष्ठ को अंग्रेज़ी में पढ़ें">EN</a>
+  <a class="lang-switch__link" href="./" hreflang="hi" lang="hi" data-lang-link data-lang="hi" aria-label="हिं — इस पृष्ठ को हिंदी में पढ़ें" aria-current="true">हिं</a>
 </div>
       <a class="btn btn--primary btn--sm site-header__cta" href="../pharmacy/#price-list">मूल्य सूची</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
@@ -317,7 +325,7 @@
     <div class="order-main">
       <p class="order-lang-note no-print"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg> नीचे आदेश का पाठ मूल अंग्रेज़ी में ज्यों का त्यों दिया गया है; केवल पृष्ठ के लेबल हिंदी में अनूदित हैं।</p>
       <div class="order-doc-card">
-        <article class="order-doc" lang="en-IN" aria-label="Order transcript, English, as supplied">
+        <article class="order-doc" lang="en-IN" aria-label="आदेश का प्रतिलेख (अंग्रेज़ी, जैसा दिया गया)">
       <header class="order-doc__head">
         <p class="order-doc__office">Office of the Commissioner, Food Safety and Drug Administration, Uttar Pradesh (U.P.), Lucknow</p>
         <dl class="order-doc__meta">
@@ -353,7 +361,7 @@
         </li>
         <li class="order-direction" id="direction-3">
           <p>Pharmacies operating within hospital premises, or operated for hospital in-patients, where patients have no practical alternative for buying medicines/medical devices/nutraceuticals, must display their price list on the website in the following format:</p>
-          <div class="order-format-wrap">
+          <div class="order-format-wrap" role="region" aria-label="निर्देश 3 में निर्धारित मूल्य सूची प्रारूप" tabindex="0">
             <table class="order-format" id="price-format">
               <caption class="sr-only">Price list format prescribed in Direction 3</caption>
               <thead>
@@ -470,7 +478,7 @@
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="brand brand--footer" href="../pharmacy/" aria-label="Awadh Hospital Pharmacy — सार्वजनिक रिकॉर्ड का मुखपृष्ठ">
+        <a class="brand brand--footer" href="../pharmacy/">
           <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
   <rect x="1" y="1" width="30" height="30" rx="8" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="1.4"/>
   <path d="M16 9v14M9 16h14" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/>
@@ -530,8 +538,6 @@
     </div>
   </div>
 </footer>
-<div class="print-running print-running--top" aria-hidden="true"><span>संदर्भ प्रतिलेख · सुविधा प्रति · हस्ताक्षरित मूल प्रति से मिलान करें</span></div>
-<div class="print-running print-running--bottom" aria-hidden="true"><span>सुविधा के लिए प्रतिलेख — यह प्रतिकृति नहीं है। हस्ताक्षरित मूल प्रति ही प्रामाणिक है। Awadh Hospital Pharmacy · प्रदर्शन रिकॉर्ड।</span></div>
 <script src="../../assets/js/site.js" defer></script>
 </body>
 </html>

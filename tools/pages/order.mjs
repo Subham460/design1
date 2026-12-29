@@ -67,8 +67,8 @@ function signature() {
       </div>`;
 }
 
-function transcript() {
-  return `<article class="order-doc" lang="en-IN" aria-label="Order transcript, English, as supplied">
+function transcript(T) {
+  return `<article class="order-doc" lang="en-IN" aria-label="${esc(T.orderPage.transcriptLabel)}">
       <header class="order-doc__head">
         <p class="order-doc__office">${esc(ORDER.office)}</p>
         <dl class="order-doc__meta">
@@ -102,7 +102,7 @@ function transcript() {
         </li>
         <li class="order-direction" id="direction-3">
           <p>${esc(ORDER.d3Lead)}</p>
-          <div class="order-format-wrap">
+          <div class="order-format-wrap" role="region" aria-label="${esc(T.orderPage.formatTableRegion)}" tabindex="0">
             <table class="order-format" id="price-format">
               <caption class="sr-only">Price list format prescribed in Direction 3</caption>
               <thead>
@@ -177,6 +177,23 @@ export function renderOrder(ctx) {
         </ul>
       </section>`;
 
+  /* Running print labels live in the @page margin boxes: Chromium supports
+     them (they repeat on every page without overlapping the transcript), and
+     browsers that do not support margin boxes still print the transcript
+     cleanly without a stray fixed-position overlay. */
+  const cssString = (s) => `"${String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\s*\n\s*/g, ' ')}"`;
+  const marginBox =
+    'font-family: "NotionInter", "Noto Sans Devanagari", system-ui, sans-serif; font-size: 7.6pt; line-height: 1.35; color: #444;';
+  const extraHead = `<style>
+@media print {
+  @page order {
+    @top-left { content: ${cssString(O.printHeader)}; ${marginBox} vertical-align: bottom; border-bottom: 0.5pt solid #bbb; padding-bottom: 2mm; }
+    @bottom-left { content: ${cssString(O.printFooter)}; ${marginBox} vertical-align: top; border-top: 0.5pt solid #bbb; padding-top: 2mm; }
+  }
+}
+</style>
+`;
+
   return `${head({
     lang,
     page: 'order',
@@ -184,7 +201,8 @@ export function renderOrder(ctx) {
     title: T.meta.order.title,
     description: T.meta.order.description,
     bodyClass: 'page-order',
-  }).replace('<body class="page-order"', '<body id="top" class="page-order"')}
+    extraHead,
+  })}
 ${sprite()}
 ${header(ctx)}
 <main id="main">
@@ -225,7 +243,7 @@ ${header(ctx)}
     <div class="order-main">
       <p class="order-lang-note no-print">${icon('info')} ${esc(O.orderLangNote)}</p>
       <div class="order-doc-card">
-        ${transcript()}
+        ${transcript(T)}
       </div>
 
       <section class="order-mapping no-print" id="mapping" aria-labelledby="mapping-title">
@@ -246,8 +264,6 @@ ${header(ctx)}
   </div>
 </main>
 ${footer(ctx)}
-<div class="print-running print-running--top" aria-hidden="true"><span>${esc(O.printHeader)}</span></div>
-<div class="print-running print-running--bottom" aria-hidden="true"><span>${esc(O.printFooter)}</span></div>
 <script src="${ctx.asset('assets/js/site.js')}" defer></script>
 </body>
 </html>

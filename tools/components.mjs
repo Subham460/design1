@@ -254,7 +254,7 @@ export function brandMarkSVG() {
 /* Document head                                                       */
 /* ------------------------------------------------------------------ */
 
-export function head({ lang, page, ctx, title, description, bodyClass = '' }) {
+export function head({ lang, page, ctx, title, description, bodyClass = '', extraHead = '' }) {
   const htmlLang = lang === 'hi' ? 'hi' : 'en-IN';
   const canonical = absPageUrl(page, lang);
   const altEn = absPageUrl(page, 'en');
@@ -294,8 +294,8 @@ export function head({ lang, page, ctx, title, description, bodyClass = '' }) {
 ${preloads}
 <link rel="stylesheet" href="${p}assets/css/site.css">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
-</head>
-<body class="${bodyClass}" data-repo="${SITE.repo}">`;
+${extraHead}</head>
+<body id="top" class="${bodyClass}" data-repo="${SITE.repo}">`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -308,8 +308,8 @@ export function langSwitch(ctx) {
   const hiHref = ctx.to(ctx.page, 'hi');
   const c = d.common;
   return `<div class="lang-switch" role="group" aria-label="${esc(c.language)}">
-  <a class="lang-switch__link" href="${enHref}" hreflang="en-IN" lang="en-IN" data-lang-link data-lang="en" aria-label="${esc(c.langEnAria)}"${ctx.lang === 'en' ? ' aria-current="true"' : ''}>${esc(c.langEn)}</a>
-  <a class="lang-switch__link" href="${hiHref}" hreflang="hi" lang="hi" data-lang-link data-lang="hi" aria-label="${esc(c.langHiAria)}"${ctx.lang === 'hi' ? ' aria-current="true"' : ''}>${esc(c.langHi)}</a>
+  <a class="lang-switch__link" href="${enHref}" hreflang="en-IN" lang="en-IN" data-lang-link data-lang="en" aria-label="${esc(`${c.langEn} — ${c.langEnAria}`)}"${ctx.lang === 'en' ? ' aria-current="true"' : ''}>${esc(c.langEn)}</a>
+  <a class="lang-switch__link" href="${hiHref}" hreflang="hi" lang="hi" data-lang-link data-lang="hi" aria-label="${esc(`${c.langHi} — ${c.langHiAria}`)}"${ctx.lang === 'hi' ? ' aria-current="true"' : ''}>${esc(c.langHi)}</a>
 </div>`;
 }
 
@@ -345,7 +345,7 @@ export function header(ctx) {
   return `<a class="skip-link" href="#main">${esc(d.common.skip)}</a>
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href="${homeHref}" aria-label="${esc(d.brand.aria)}">
+    <a class="brand" href="${homeHref}">
       ${brandMarkSVG()}
       <span class="brand__text">
         <span class="brand__name">${esc(PHARMACY.name)}</span>
@@ -386,7 +386,7 @@ export function slimHeader(ctx) {
   return `<a class="skip-link" href="#main">${esc(d.common.skip)}</a>
 <header class="site-header site-header--slim no-print" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href="${ctx.to('record', ctx.lang)}" aria-label="${esc(d.brand.aria)}">
+    <a class="brand" href="${ctx.to('record', ctx.lang)}">
       ${brandMarkSVG()}
       <span class="brand__text">
         <span class="brand__name">${esc(PHARMACY.name)}</span>
@@ -424,7 +424,7 @@ export function footer(ctx) {
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="brand brand--footer" href="${ctx.to('record', ctx.lang)}" aria-label="${esc(d.brand.aria)}">
+        <a class="brand brand--footer" href="${ctx.to('record', ctx.lang)}">
           ${brandMarkSVG()}
           <span class="brand__text">
             <span class="brand__name">${esc(PHARMACY.name)}</span>

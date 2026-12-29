@@ -119,7 +119,7 @@ ${slimHeader(ctx)}
   <div class="container poster-bar no-print">
     <div class="poster-bar__copy">
       <p class="eyebrow">${esc(DD.kicker.split('·')[0].trim())} · A4</p>
-      <h1 class="h3 poster-bar__title">${esc(P.crumb)}</h1>
+      <p class="h3 poster-bar__title">${esc(P.crumb)}</p>
       <p class="poster-bar__note">${icon('info')} ${esc(P.toolbarNote)}</p>
     </div>
     <div class="poster-bar__actions">

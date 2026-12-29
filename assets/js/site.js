@@ -54,9 +54,11 @@
     link.addEventListener('click', function () {
       var hash = window.location.hash;
       if (hash && hash.length > 1) {
-        var href = link.getAttribute('href');
-        var base = href.split('#')[0];
-        window.location.href = base + hash;
+        /* Update the link's own href before the browser follows it, so the
+           hash is kept (setting location.href here would be overridden by the
+           link's default navigation) and modifier-clicks still work. */
+        var base = link.getAttribute('href').split('#')[0];
+        link.setAttribute('href', base + hash);
       }
     });
   });

@@ -490,7 +490,7 @@ export function renderRecord(ctx) {
     title: T.meta.record.title,
     description: T.meta.record.description,
     bodyClass: 'page-record',
-  }).replace('<body class="page-record"', '<body id="top" class="page-record"')}
+  })}
 ${sprite()}
 ${header(ctx)}
 <main id="main">

@@ -341,6 +341,7 @@ export const I18N = {
       ],
       transcriptLabel: 'Order transcript (English, as supplied)',
       transcriptLangNote: 'Reproduced in English as supplied.',
+      formatTableRegion: 'Price list format prescribed in Direction 3',
       mappingTitle: 'Where each direction lives on this record',
       mappingLede: 'Each direction of the order maps to a dated section of the public record.',
       mapping: [
@@ -729,6 +730,7 @@ export const I18N = {
       ],
       transcriptLabel: 'आदेश का प्रतिलेख (अंग्रेज़ी, जैसा दिया गया)',
       transcriptLangNote: 'मूल अंग्रेज़ी पाठ ज्यों का त्यों।',
+      formatTableRegion: 'निर्देश 3 में निर्धारित मूल्य सूची प्रारूप',
       mappingTitle: 'हर निर्देश इस रिकॉर्ड में कहाँ पूरा होता है',
       mappingLede: 'आदेश का हर निर्देश सार्वजनिक रिकॉर्ड के तारीख-सहित अनुभाग से जुड़ा है।',
       mapping: [

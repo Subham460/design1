@@ -85,7 +85,7 @@
 
 /* ---------- Reset / base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--paper);
@@ -786,11 +786,10 @@ html[lang="hi"] .map-card__dir { letter-spacing: 0; }
 .summary-box__list li::marker { font-weight: 700; }
 .order-summary-link { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 14px; color: var(--ink-64); }
 .order-summary-link .icon { width: 16px; height: 16px; }
-.print-running { display: none; }
 
 /* ---------- 404 ---------- */
-.page-404 { min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; }
-.nf { width: 100%; max-width: 780px; }
+.page-404 { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 32px 18px; }
+.nf { width: 100%; max-width: 780px; min-width: 0; }
 .nf__card { padding: 30px 36px 32px; background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-card); }
 .nf__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 28px; }
 .nf__code { margin: 0 0 14px; font-size: clamp(72px, 15vw, 148px); font-weight: 700; line-height: 0.86; letter-spacing: -0.06em; color: var(--midnight); }
@@ -798,6 +797,7 @@ html[lang="hi"] .map-card__dir { letter-spacing: 0; }
 html[lang="hi"] .nf__title { letter-spacing: 0; line-height: 1.35; }
 .nf__body { margin: 0 0 24px; max-width: 48ch; font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--graphite); }
 .nf__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.nf__actions .btn { max-width: 100%; white-space: normal; text-align: center; }
 .nf__demo { margin: 0; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: 12px; line-height: 1.55; color: var(--ink-60); }
 
 /* ---------- Reveal (progressive enhancement: content is never hidden without JS) ---------- */
@@ -983,6 +983,12 @@ html[lang="hi"] .nf__title { letter-spacing: 0; line-height: 1.35; }
   .order-format { min-width: 520px; }
   .contact-card__phone { font-size: clamp(24px, 7.4vw, 30px); }
 }
+@media (max-width: 420px) {
+  /* At 320–360px the brand must be allowed to wrap instead of pushing the
+     language switch / menu button past the viewport edge. */
+  .site-header .brand, .nf__top .brand { flex: 0 1 auto; min-width: 0; }
+  .site-header .brand__name, .nf__top .brand__name { white-space: normal; line-height: 1.1; }
+}
 @media (max-width: 380px) {
   .lang-switch__link { min-width: 34px; padding: 0 8px; }
   .site-header--slim .site-header__inner { gap: 6px; }
@@ -1035,7 +1041,4 @@ html[lang="hi"] .nf__title { letter-spacing: 0; line-height: 1.35; }
   body.page-order .order-format th { background: #fff; padding: 1.5mm 2mm; }
   body.page-order .order-format td { height: 7mm; }
   body.page-order .order-direction::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body.page-order .print-running { display: block; position: fixed; left: 0; right: 0; font-family: var(--sans); font-size: 7.6pt; line-height: 1.35; color: #444; }
-  body.page-order .print-running--top { top: -12mm; padding-bottom: 2mm; border-bottom: 0.5pt solid #bbb; }
-  body.page-order .print-running--bottom { bottom: -14mm; padding-top: 2mm; border-top: 0.5pt solid #bbb; }
 }

@@ -127,7 +127,7 @@ function notFoundPage(lang) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(N.title)}</title>
-<meta name="description" content="${esc(N.description)}">
+<meta name="description" content="${esc(T.meta.notFound.description)}">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f5f4">
 <link rel="icon" href="/design1/assets/img/favicon.svg" type="image/svg+xml">
