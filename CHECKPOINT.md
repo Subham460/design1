@@ -8,7 +8,7 @@
 | Field | Value |
 |-------|-------|
 | Date | 2026-12-29 |
-| Milestone | **M0 — scaffold** (in progress) |
+| Milestone | **M1–M4 done, M5 (QA) in progress** |
 | Branch | `main` (source of truth) → mirror to `gh-pages` (deployed) |
 | Repo | <https://github.com/Subham460/design1> |
 | Live URL | <https://subham460.github.io/design1/> → redirects to `/pharmacy/` |
@@ -45,12 +45,12 @@
 ## Milestones
 
 - [x] **M0** — repo created, requirements + design brief snapshotted, checkpoint file, tooling probed.
-- [ ] **M1** — data, i18n (EN + HI), generator, record pages with full CSS (hero, licence card,
+- [x] **M1** — data, i18n (EN + HI), generator, record pages with full CSS (hero, licence card,
       pharmacists, stock, price list, poster section, corrections, footer).
-- [ ] **M2** — poster pages (EN/HI) + order transcript pages (EN/HI) with print CSS.
-- [ ] **M3** — assets: fonts, favicon, brand mark, character marks, pharmacist photos, QR PNG/SVG,
+- [x] **M2** — poster pages (EN/HI) + order transcript pages (EN/HI) with print CSS.
+- [x] **M3** — assets: fonts, favicon, brand mark, character marks, pharmacist photos, QR PNG/SVG,
       poster PDFs, poster previews.
-- [ ] **M4** — JS: header/mobile menu, language hash-preserving switch, stock/price search + filters,
+- [x] **M4** — JS: header/mobile menu, language hash-preserving switch, stock/price search + filters,
       scroll reveals, print buttons, poster screen scaling.
 - [ ] **M5** — QA: Playwright at all widths + axe, links/assets, QR/PDF decode, Hindi checks,
       first-viewport licence assertions, screenshots reviewed; fix findings.
@@ -59,10 +59,18 @@
 
 ## Next actions
 
-1. Write `tools/data.mjs` and `tools/i18n.mjs` (complete EN + HI copy).
-2. Write `tools/lib.mjs`, `tools/components.mjs`, `tools/pages/*.mjs`, `tools/build.mjs`.
-3. Write `assets/css/site.css`, `assets/js/site.js`, `assets/js/record.js`, `assets/js/poster.js`.
-4. Run build, local QA, iterate.
+1. Write `tools/verify/qa.mjs` + `tools/verify/check_assets.py` (M5) and run them.
+2. Fix QA findings, save evidence screenshots, update `docs/acceptance-checklist.md` + README (M6).
+3. Commit + push `main`, push `main:gh-pages`, enable/verify Pages, run production checks.
+
+## Notes for next session
+
+- Generator builds cleanly (`node tools/build.mjs`); QR + PDFs + previews already generated
+  (`npm run assets` regenerates all three). Poster PDFs are 1 A4 page each and previews render.
+- Visual review of record (EN 1440/390, HI 1440/390), poster (EN/HI 1440/390), order (EN/HI 1440/390)
+  looks correct; poster sheet at 390 scales to 342 px with no overflow; slim header collapses back
+  button to icon at ≤640.
+- Do not commit `tools/_shot.mjs` / `tools/_diag.mjs` (scratch; delete before final commit).
 
 ## Environment notes (this session)
 
